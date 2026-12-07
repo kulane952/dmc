@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Midabada (shadcn tokens): primary = emerald, sida dashboard-ka */
+:root {
+  --radius: 0.875rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0.015 165);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.015 165);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.015 165);
+  --primary: oklch(0.596 0.145 163.2);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.004 165);
+  --secondary-foreground: oklch(0.2 0.015 165);
+  --muted: oklch(0.967 0.004 165);
+  --muted-foreground: oklch(0.52 0.02 165);
+  --accent: oklch(0.979 0.021 166.1);
+  --accent-foreground: oklch(0.432 0.095 166.9);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.925 0.006 165);
+  --input: oklch(0.925 0.006 165);
+  --ring: oklch(0.696 0.17 162.5);
+  --ink: oklch(0.17 0.012 165);
+  --surface: oklch(0.97 0.003 165);
+  --night: oklch(0.17 0.01 165);
+}
+
+@theme inline {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-night: var(--night);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink tracking-tight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Gradients-ka qaybaha (hero, banner madow, CTA) iyo qaabka gadaashiisa WhatsApp */
+.bg-hero {
+  background:
+    radial-gradient(900px 340px at 12% 0%, rgb(16 185 129 / 0.16), transparent 60%),
+    radial-gradient(700px 320px at 100% 100%, rgb(190 242 100 / 0.22), transparent 60%), linear-gradient(110deg, #effcf6, #f7fdef);
+}
+.bg-night-glow {
+  background: radial-gradient(600px 400px at 85% 20%, rgb(16 185 129 / 0.22), transparent 60%), var(--night);
+}
+.bg-cta {
+  background: radial-gradient(500px 260px at 100% 0%, rgb(190 242 100 / 0.35), transparent 60%), linear-gradient(120deg, #059669, #047857);
+}
+.wa-pattern {
+  background-color: #efeae2;
+  background-image: radial-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
